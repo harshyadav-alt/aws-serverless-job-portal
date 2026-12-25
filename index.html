@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CloudHire | AWS Serverless Job Portal</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <div class="container">
+      <h1>☁️ CloudHire — Serverless Job Portal</h1>
+      <p>Powered by Amazon S3, API Gateway, AWS Lambda, DynamoDB, IAM & CloudWatch</p>
+    </div>
+  </header>
+
+  <main class="container grid">
+    <!-- Left: Post a Job Form -->
+    <section class="card">
+      <h2>Post a New Job</h2>
+      <form id="postJobForm">
+        <label>Job Title</label>
+        <input type="text" id="title" placeholder="e.g., AWS Cloud Support Engineer" required />
+
+        <label>Company Name</label>
+        <input type="text" id="company" placeholder="e.g., TechCloud Solutions" required />
+
+        <label>Location</label>
+        <input type="text" id="location" placeholder="e.g., Noida / Remote" required />
+
+        <label>Salary / CTC</label>
+        <input type="text" id="salary" placeholder="e.g., 5 - 8 LPA" required />
+
+        <label>Job Description</label>
+        <textarea id="description" rows="3" placeholder="Skills required: AWS, Linux, Networking..." required></textarea>
+
+        <button type="submit" class="btn-primary">Post Job</button>
+        <p id="postStatus" class="status-msg"></p>
+      </form>
+    </section>
+
+    <!-- Right: Job Listings -->
+    <section class="card">
+      <div class="list-header">
+        <h2>Open Positions</h2>
+        <button id="refreshBtn" class="btn-secondary">↻ Refresh</button>
+      </div>
+      <div id="jobsList" class="jobs-list">
+        <p class="muted">Loading jobs...</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Apply Modal -->
+  <div id="applyModal" class="modal hidden">
+    <div class="modal-content">
+      <span id="closeModal" class="close">&times;</span>
+      <h2>Apply for <span id="modalJobTitle"></span></h2>
+      <form id="applyForm">
+        <input type="hidden" id="applyJobId" />
+        <input type="hidden" id="applyJobTitle" />
+
+        <label>Full Name</label>
+        <input type="text" id="applicantName" placeholder="Your full name" required />
+
+        <label>Email Address</label>
+        <input type="email" id="applicantEmail" placeholder="you@example.com" required />
+
+        <label>Resume / LinkedIn / GitHub Link</label>
+        <input type="url" id="resumeLink" placeholder="https://linkedin.com/in/yourprofile" required />
+
+        <button type="submit" class="btn-primary">Submit Application</button>
+        <p id="applyStatus" class="status-msg"></p>
+      </form>
+    </div>
+  </div>
+
+  <footer>
+    <p>Built on AWS Serverless Architecture | Final AWS Cloud Deployment Project</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
